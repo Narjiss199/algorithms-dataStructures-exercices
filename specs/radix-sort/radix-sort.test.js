@@ -10,7 +10,16 @@
 */
 
 function radixSort(array) {
-  // code goes here
+  const enqueue = [[]];
+  const dequeue = [];
+  const longNumb = 4;
+  for (let i = 0; i < array.length; i++) {
+    const eltToArr = array[i].split('');
+    for (let j = 0; j < 4; j++) {
+      enqueue.push(enqueue[eltToArr[j]]);
+      
+    }
+  }
 }
 
 // unit tests

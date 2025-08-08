@@ -14,7 +14,31 @@
 */
 
 function insertionSort(nums) {
-  // code goes here
+  var originalIndex = null;
+  // code goes here*
+  for (let i = 1; i < nums.length; i++) {
+
+    let swapped = true;
+    if (!(nums[i] > nums[i - 1])) {
+      const temp = nums[i - 1];
+      nums[i - 1] = nums[i];
+      nums[i] = temp;
+      originalIndex = i;
+      swapped = false;
+    }
+
+    if (!swapped && i >= 2) {
+      i = i - 2;
+    }
+    // i have un infinite loop here, after sorted my array 
+    if (swapped ) {
+      i = originalIndex
+    }
+
+    if ((i === 0) && swapped) {
+      return nums;
+    }
+  }
 }
 
 // unit tests

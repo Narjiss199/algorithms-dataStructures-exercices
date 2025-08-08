@@ -11,14 +11,33 @@
   is called on a list with length less-than-or-equal-to 1. In the base case, just return the array given.
 
 */
-
 function quickSort(nums) {
-  // code goes here
+  if (nums.length <= 1) {
+      return nums;
+  }
+  const firstArr = [];
+  const secondArr = [];
+  // pivot is the last elt in nums array
+  const pivot = nums[nums.length - 1];
+
+  for (let i = 0; i < nums.length - 1; i++) {
+      if (nums[i] <= pivot) {
+          firstArr.push(nums[i])
+      }
+      else {
+          secondArr.push(nums[i])
+      }
+  }
+  const sortedFirstArr = quickSort(firstArr)
+  const sortedSecondArr = quickSort(secondArr)
+  return sortedFirstArr.concat(pivot, sortedSecondArr)
+ 
 }
+
 
 // unit tests
 // do not modify the below code
-test.skip("quickSort", function () {
+test("quickSort", function () {
   const input = [10, 8, 2, 1, 6, 3, 9, 4, 7, 5];
   const answer = quickSort(input);
 

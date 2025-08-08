@@ -7,8 +7,48 @@
 */
 
 const mergeSort = (nums) => {
-  // code goes here
+  // base case
+if (nums.length < 2) {
+ return nums;
+}
+
+ const firstArr = nums.slice(0, nums.length / 2)
+ const secondArr = nums.slice(nums.length / 2)
+
+ // Recursive Call
+//    if (firstArr.length > 1) {
+//        console.log(firstArr);
+
+//        mergeSort(firstArr)
+//    }
+//    if (secondArr.length > 1) {
+//        console.log(secondArr);
+
+//        mergeSort(secondArr)
+//    }
+
+ // Comparation
+
+ return merge(mergeSort(firstArr), mergeSort(secondArr));
 };
+
+const merge = (firstArr, secondArr) => {
+ const sortedArr = [];
+
+ // go until one list runs outs
+ while (firstArr.length && secondArr.length) {
+  if (firstArr[0] <= secondArr[0]) {
+    // shift removes the first element in an array and returns it
+    // it's like .pop() for the front
+    sortedArr.push(firstArr.shift());
+  } else {
+    sortedArr.push(secondArr.shift());
+  }
+}
+console.log(sortedArr.concat(firstArr, secondArr));
+
+ return sortedArr.concat(firstArr, secondArr);
+}
 
 // unit tests
 // do not modify the below code

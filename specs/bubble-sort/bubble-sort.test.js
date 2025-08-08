@@ -12,6 +12,26 @@
 
 function bubbleSort(nums) {
   // code goes here
+  
+var isFinished = false;
+for (let i = 0; i < nums.length; i++) {
+  var big = null;
+
+  if (nums[i] > nums[i + 1]) {
+    big = nums[i];
+    nums[i] = nums[i + 1];
+    nums[i + 1] = big;
+    isFinished = true;
+  }
+
+  if (i === nums.length - 1) {
+    if(!isFinished){
+      return nums;
+    }
+    i = -1; // Reset loop index for another pass
+    isFinished = false;
+  }
+}
 }
 
 // unit tests

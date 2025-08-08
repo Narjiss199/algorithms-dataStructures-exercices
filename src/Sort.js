@@ -10,6 +10,7 @@ function sort(array) {
   // call snapshot any time you do anything to the array
   // it's okay if you call it with duplicate value array,
   // it will deduplicate for you
+
   snapshot(array);
 }
 
